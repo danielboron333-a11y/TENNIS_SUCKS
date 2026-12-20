@@ -28,7 +28,6 @@
     overflow-x:hidden;
   }
 
-  /* ---------- TOP BAR ---------- */
   .topbar{
     position:fixed; top:0; left:0; right:0; height:64px;
     display:flex; align-items:center; justify-content:space-between;
@@ -67,7 +66,6 @@
   }
   @keyframes pulse{50%{opacity:.55;}}
 
-  /* ---------- LAYOUT ---------- */
   main{
     min-height:calc(100vh - 88px - 46px);
     display:grid; place-items:center;
@@ -79,7 +77,6 @@
     color:var(--dim); margin-bottom:14px;
   }
 
-  /* ---------- HATE STAGE ---------- */
   .hate{
     font-size:clamp(22px, 4.6vw, 52px);
     font-weight:800;
@@ -106,12 +103,12 @@
     color:#4b5060; text-transform:uppercase;
   }
 
-  /* ---------- MATH STAGE ---------- */
   .title{
     font-size:clamp(26px,5vw,44px); font-weight:900; letter-spacing:-.02em;
     margin:0 0 10px;
   }
-  .sub{color:var(--dim); font-size:14px; line-height:1.6; margin:0 auto 8px; max-width:52ch;}
+  .sub{color:var(--dim); font-size:14px; line-height:1.6; margin:0 auto 8px; max-width:56ch;}
+  .sub strong{color:var(--ball);}
   .problem{
     border:1px solid var(--line);
     background:linear-gradient(180deg,#0e1016,#0a0c11);
@@ -130,8 +127,9 @@
   .peq2{font-size:13px; color:var(--dim); letter-spacing:.06em; margin-top:14px;}
   .integral{
     font-family:"Cambria Math", Georgia, "Times New Roman", serif;
-    font-size:clamp(26px,5.2vw,44px);
+    font-size:clamp(22px,4.4vw,38px);
     text-align:center; margin:18px 0; color:#fff;
+    line-height:1.3;
   }
   sup, sub{font-size:.58em;}
 
@@ -174,13 +172,29 @@
   .feedback.bad{color:var(--hot);}
   .feedback.ok{color:var(--ball);}
 
-  /* ---------- SCRAMBLE STAGE ---------- */
+  .letters-label{
+    margin-top:22px; font-size:9px; letter-spacing:.28em;
+    color:var(--dim); text-transform:uppercase;
+  }
+  .letters{
+    margin-top:10px;
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    min-height:38px;
+  }
+  .letter{
+    width:34px; height:34px; display:grid; place-items:center;
+    border-radius:8px;
+    background:#12141b; border:1px solid #242835;
+    font-weight:900; font-size:16px; color:var(--ball);
+    animation:pop .4s both;
+  }
+
   .scramble{
     display:flex; gap:clamp(14px,4vw,40px); justify-content:center;
     flex-wrap:wrap; margin:26px 0 8px;
   }
   .chunk{
-    font-size:clamp(28px,7vw,64px); font-weight:900;
+    font-size:clamp(26px,6.5vw,58px); font-weight:900;
     letter-spacing:.16em; color:var(--ball);
     text-shadow:0 0 26px rgba(216,255,62,.28);
     border:1px dashed #262b38; border-radius:14px;
@@ -188,8 +202,8 @@
     animation:pop .5s both;
   }
   .chunk:nth-child(2){animation-delay:.1s;}
+  .chunk:nth-child(3){animation-delay:.2s;}
 
-  /* ---------- WIN STAGE ---------- */
   .win-title{
     font-size:clamp(32px,9vw,90px); font-weight:900; letter-spacing:-.03em;
     margin:10px 0 14px;
@@ -208,7 +222,6 @@
     to{transform:translateY(115vh) rotate(720deg);}
   }
 
-  /* ---------- TICKER ---------- */
   .ticker{
     position:fixed; left:0; right:0; bottom:0; height:36px;
     overflow:hidden; border-top:1px solid var(--line);
@@ -235,7 +248,6 @@
 </head>
 <body>
 
-  <!-- ============ TOP BAR ============ -->
   <div class="topbar">
     <div class="brand">TENNIS<span class="x">✕</span>HATE<span class="exe">.EXE</span></div>
     <div class="clockwrap">
@@ -245,10 +257,9 @@
   </div>
   <div class="barwrap"><div class="bar" id="bar"></div></div>
 
-  <!-- ============ MAIN ============ -->
   <main>
 
-    <!-- STAGE 1: THE HATE -->
+    <!-- STAGE 1: HATE -->
     <section class="stage" id="stageHate">
       <div class="kicker">a website full of tennis hate</div>
       <h1 class="hate" id="hateLine">…</h1>
@@ -256,19 +267,21 @@
       <div class="tiny">do not refresh. refreshing restarts the hour. be brave.</div>
     </section>
 
-    <!-- STAGE 2: THE MATH -->
+    <!-- STAGE 2: 5 MATH PROBLEMS -->
     <section class="stage" id="stageMath" hidden>
       <div class="kicker">time's up</div>
-      <h2 class="title">THE GATE</h2>
-      <p class="sub">You survived one full hour of tennis hate. Now prove you're a human and not a very patient tennis ball.</p>
+      <h2 class="title">THE GATE — 5 PROBLEMS</h2>
+      <p class="sub">
+        Solve <strong>5 complex maths problems in a row</strong>.
+        One wrong answer restarts you with <strong>different problems</strong>.
+        Each correct answer unlocks a few letters of a secret message.
+      </p>
 
       <div class="problem">
-        <div class="ptag">Problem 01 — Calculus</div>
-        <div class="peq">Evaluate the definite integral:</div>
-        <div class="integral">
-          ∫<sub>0</sub><sup>3</sup> (2x<sup>3</sup> − 6x + 4) dx
-        </div>
-        <div class="peq2">Give the exact value.</div>
+        <div class="ptag" id="problemTag">Problem 1 of 5</div>
+        <div class="peq" id="problemPrompt"></div>
+        <div class="integral" id="problemBody"></div>
+        <div class="peq2" id="problemNote">Give the exact value.</div>
       </div>
 
       <form class="answer" id="mathForm" autocomplete="off">
@@ -276,21 +289,21 @@
         <button type="submit">SUBMIT</button>
       </form>
       <div class="feedback" id="mathFeedback"></div>
+
+      <div class="letters-label">letters collected</div>
+      <div class="letters" id="lettersBox"></div>
     </section>
 
-    <!-- STAGE 3: THE SCRAMBLE -->
+    <!-- STAGE 3: 5 SCRAMBLES -->
     <section class="stage" id="stageScramble" hidden>
-      <div class="kicker">gate open</div>
-      <h2 class="title">UNSCRAMBLE THE SENTENCE</h2>
-      <p class="sub">Two words. Eleven letters. One greeting. Type the original sentence below.</p>
+      <div class="kicker" id="scrambleKicker">scramble 1 of 5</div>
+      <h2 class="title">UNSCRAMBLE</h2>
+      <p class="sub" id="scrambleSub">Type the unscrambled words.</p>
 
-      <div class="scramble">
-        <div class="chunk">STELO</div>
-        <div class="chunk">HSEIRL</div>
-      </div>
+      <div class="scramble" id="scrambleChunks"></div>
 
       <form class="answer" id="scrambleForm" autocomplete="off">
-        <input id="scrambleInput" type="text" placeholder="the sentence" />
+        <input id="scrambleInput" type="text" placeholder="type the unscrambled words" />
         <button type="submit">UNLOCK</button>
       </form>
       <div class="feedback" id="scrambleFeedback"></div>
@@ -301,8 +314,8 @@
       <div class="kicker">access granted</div>
       <h2 class="win-title">HELLO SISTER</h2>
       <p class="sub">
-        You hated tennis for <span id="elapsed">60:00</span>, solved calculus,
-        and unscrambled a sentence. Absolute legend behavior.
+        You hated tennis for <span id="elapsed">60:00</span>, solved 5 maths problems,
+        and unscrambled 5 sentences. Absolute legend behavior.
       </p>
       <div class="answer" style="margin-top:24px;">
         <button id="againBtn" type="button">DO IT AGAIN</button>
@@ -311,7 +324,6 @@
 
   </main>
 
-  <!-- ============ TICKER ============ -->
   <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <script>
@@ -369,21 +381,15 @@
   ];
 
   const PALETTE = ["#e9ecf3", "#d8ff3e", "#ff2e63", "#6ee7ff", "#ffb347", "#c084fc"];
-
   const $ = function (id) { return document.getElementById(id); };
 
-  /* ============================================================
-     CONFIG — ?minutes=1 or ?seconds=30 for testing
-     ============================================================ */
+  /* Testing: ?minutes=1 or ?seconds=30 */
   const qs = new URLSearchParams(location.search);
   let TOTAL_SEC = 3600;
   if (qs.has("seconds"))      TOTAL_SEC = Math.max(1, parseFloat(qs.get("seconds")));
   else if (qs.has("minutes")) TOTAL_SEC = Math.max(1, parseFloat(qs.get("minutes")) * 60);
   TOTAL_SEC = Math.round(TOTAL_SEC);
 
-  /* ============================================================
-     STAGE SWITCHING
-     ============================================================ */
   function show(id) {
     const stages = document.querySelectorAll(".stage");
     for (let i = 0; i < stages.length; i++) {
@@ -427,7 +433,7 @@
   /* ============================================================
      HATE FEED
      ============================================================ */
-  const hateEl  = $("hateLine");
+  const hateEl   = $("hateLine");
   const servedEl = $("served");
   let lastIdx = -1;
   let served  = 0;
@@ -444,7 +450,7 @@
     hateEl.style.color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
 
     hateEl.classList.remove("pop");
-    void hateEl.offsetWidth;      // force reflow so the animation restarts
+    void hateEl.offsetWidth;
     hateEl.classList.add("pop");
 
     served++;
@@ -457,8 +463,7 @@
     clearTimeout(hateTimer);
     hateEl.classList.remove("pop");
     clockEl.textContent = "00:00";
-    show("stageMath");
-    setTimeout(function () { $("mathInput").focus(); }, 250);
+    resetRun();
   }
 
   /* ============================================================
@@ -466,28 +471,235 @@
      ============================================================ */
   (function buildTicker() {
     const chunk = MESSAGES.slice(0, 14).join("   ✦   ").toUpperCase() + "   ✦   ";
-    $("tickerTrack").textContent = chunk + chunk;   // two copies => seamless -50% loop
+    $("tickerTrack").textContent = chunk + chunk;
   })();
 
   /* ============================================================
-     MATH GATE
-     Answer: ∫₀³ (2x³ − 6x + 4) dx = [x⁴/2 − 3x² + 4x]₀³ = 40.5 − 27 + 12 = 25.5
+     HELPERS
      ============================================================ */
-  const MATH_ANSWER = 25.5;
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function normalize(str) {
+    return String(str).toLowerCase().replace(/[^a-z]/g, "");
+  }
+
+  /* ============================================================
+     MATH PROBLEM POOL — each has exactly ONE exact answer
+     ============================================================ */
+  const MATH_POOL = [
+    { id: 1,  tag: "Calculus",       prompt: "Evaluate the definite integral:",
+      body: "∫<sub>0</sub><sup>3</sup> (2x<sup>3</sup> − 6x + 4) dx",
+      note: "Give the exact value.", answer: 25.5 },
+
+    { id: 2,  tag: "Logarithms",     prompt: "Solve for x:",
+      body: "log<sub>2</sub>(x) + log<sub>2</sub>(x − 6) = 4",
+      note: "Give the real solution that satisfies the domain.", answer: 8 },
+
+    { id: 3,  tag: "Limits",         prompt: "Evaluate the limit:",
+      body: "lim<sub>x→0</sub> &nbsp; sin(3x) / (5x)",
+      note: "Give the exact value.", answer: 0.6 },
+
+    { id: 4,  tag: "Linear Algebra", prompt: "Compute the determinant:",
+      body: "det( [ 2 &nbsp; 1 &nbsp; 3 ; 0 &nbsp; 4 &nbsp; −1 ; 5 &nbsp; 2 &nbsp; 1 ] )",
+      note: "Give the exact integer.", answer: -53 },
+
+    { id: 5,  tag: "Infinite Series", prompt: "Evaluate the infinite series:",
+      body: "∑<sub>n=0</sub><sup>∞</sup> (n + 1) / 3<sup>n</sup>",
+      note: "Give the exact value.", answer: 2.25 },
+
+    { id: 6,  tag: "Integration by Parts", prompt: "Evaluate the definite integral:",
+      body: "∫<sub>0</sub><sup>1</sup> x e<sup>x</sup> dx",
+      note: "Give the exact value.", answer: 1 },
+
+    { id: 7,  tag: "Exponentials",   prompt: "Solve for x:",
+      body: "2<sup>x+1</sup> = 8<sup>x−1</sup>",
+      note: "Give the exact value.", answer: 2 },
+
+    { id: 8,  tag: "Limits at Infinity", prompt: "Evaluate the limit:",
+      body: "lim<sub>x→∞</sub> &nbsp; (3x<sup>2</sup> + 5x) / (2x<sup>2</sup> − 7)",
+      note: "Give the exact value.", answer: 1.5 },
+
+    { id: 9,  tag: "Linear Algebra", prompt: "Compute the determinant:",
+      body: "det( [ 1 &nbsp; 0 &nbsp; 2 ; 0 &nbsp; 3 &nbsp; 0 ; 4 &nbsp; 0 &nbsp; 1 ] )",
+      note: "Give the exact integer.", answer: -21 },
+
+    { id: 10, tag: "Geometric Series", prompt: "Evaluate the infinite series:",
+      body: "∑<sub>n=0</sub><sup>∞</sup> (1/2)<sup>n</sup>",
+      note: "Give the exact value.", answer: 2 },
+
+    { id: 11, tag: "Calculus",       prompt: "Evaluate the definite integral:",
+      body: "∫<sub>0</sub><sup>π</sup> sin(x) dx",
+      note: "Give the exact value.", answer: 2 },
+
+    { id: 12, tag: "Derivatives",    prompt: "If f(x) = x<sup>3</sup> − 4x<sup>2</sup> + 7x − 1, find f′(2):",
+      body: "f′(2) = ?",
+      note: "Give the exact value.", answer: 3 },
+
+    { id: 13, tag: "Limits",         prompt: "Evaluate the limit:",
+      body: "lim<sub>x→0</sub> &nbsp; (1 − cos x) / x<sup>2</sup>",
+      note: "Give the exact value.", answer: 0.5 },
+
+    { id: 14, tag: "Infinite Series", prompt: "Evaluate the infinite series:",
+      body: "∑<sub>n=0</sub><sup>∞</sup> (n + 1) / 4<sup>n</sup>",
+      note: "Give the exact value (fraction accepted).", answer: 16 / 9 },
+
+    { id: 15, tag: "Calculus",       prompt: "Evaluate the definite integral:",
+      body: "∫<sub>1</sub><sup>e</sup> (1/x) dx",
+      note: "Give the exact value.", answer: 1 },
+
+    { id: 16, tag: "Linear Algebra", prompt: "Compute the determinant:",
+      body: "det( [ 3 &nbsp; 1 &nbsp; 0 ; 2 &nbsp; 4 &nbsp; 1 ; 1 &nbsp; 0 &nbsp; 2 ] )",
+      note: "Give the exact integer.", answer: 21 }
+  ];
+
+  /* ============================================================
+     SECRET MESSAGE LETTERS — 11 letters = "HELLO SISTER"
+     Split into 5 groups, one per maths problem (shuffled per run)
+     ============================================================ */
+  const LETTER_GROUPS = [
+    ["H", "E", "L"],
+    ["L", "O"],
+    ["T", "S"],
+    ["I", "R"],
+    ["E", "S"]
+  ];
+
+  /* ============================================================
+     5 SCRAMBLES — each has exactly ONE valid unscrambling
+     (chunks are shuffled letters of real words, no accidental words)
+     ============================================================ */
+  const SCRAMBLES = [
+    { chunks: ["LEHLO",  "TSIRES"], answer: "hellosister",
+      hint: "The message your collected letters spell." },
+    { chunks: ["EGAM",   "STE"],    answer: "gameset",
+      hint: "A common tennis score call." },
+    { chunks: ["OUBLED", "TLAUF"],  answer: "doublefault",
+      hint: "A tennis error." },
+    { chunks: ["ENT",    "DROC"],   answer: "netcord",
+      hint: "A lucky bounce off the tape." },
+    { chunks: ["EVOL",   "LLA"],    answer: "loveall",
+      hint: "The score at zero–zero." }
+  ];
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  let mathDeck      = [];
+  let letterAssign  = [];
+  let mathIndex     = 0;
+  let collected     = [];
+  let scrambleIndex = 0;
+  let lastDeckIds   = [];
+
+  /* ============================================================
+     ELEMENTS
+     ============================================================ */
+  const problemTag    = $("problemTag");
+  const problemPrompt = $("problemPrompt");
+  const problemBody   = $("problemBody");
+  const problemNote   = $("problemNote");
+  const mathInput     = $("mathInput");
+  const mathFeedback  = $("mathFeedback");
+  const lettersBox    = $("lettersBox");
+
+  const scrambleKicker   = $("scrambleKicker");
+  const scrambleSub      = $("scrambleSub");
+  const scrambleChunks   = $("scrambleChunks");
+  const scrambleInput    = $("scrambleInput");
+  const scrambleFeedback = $("scrambleFeedback");
+
+  /* ============================================================
+     PICK A FRESH DECK OF 5 (different from last attempt)
+     ============================================================ */
+  function sameIds(deck, ids) {
+    if (deck.length !== ids.length) return false;
+    const a = deck.map(function (p) { return p.id; }).sort(function (x, y) { return x - y; });
+    const b = ids.slice().sort(function (x, y) { return x - y; });
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+
+  function pickProblems(n) {
+    const pool = MATH_POOL.slice();
+    let deck;
+    let tries = 0;
+    do {
+      shuffle(pool);
+      deck = pool.slice(0, n);
+      tries++;
+    } while (tries < 80 && sameIds(deck, lastDeckIds));
+    lastDeckIds = deck.map(function (p) { return p.id; });
+    return deck;
+  }
+
+  /* ============================================================
+     RESET — new math problems, letters cleared, scrambles back to 0
+     ============================================================ */
+  function resetRun() {
+    mathDeck      = pickProblems(5);
+    letterAssign  = shuffle(LETTER_GROUPS.slice());
+    mathIndex     = 0;
+    collected     = [];
+    scrambleIndex = 0;
+
+    renderMathProblem();
+    show("stageMath");
+    setTimeout(function () { mathInput.focus(); }, 200);
+  }
+
+  /* ============================================================
+     MATH RENDERING
+     ============================================================ */
+  function renderLetters() {
+    lettersBox.innerHTML = "";
+    collected.forEach(function (ch) {
+      const d = document.createElement("div");
+      d.className = "letter";
+      d.textContent = ch;
+      lettersBox.appendChild(d);
+    });
+  }
+
+  function renderMathProblem() {
+    const p = mathDeck[mathIndex];
+
+    problemTag.textContent    = "Problem " + (mathIndex + 1) + " of " + mathDeck.length + " — " + p.tag;
+    problemPrompt.innerHTML   = p.prompt;
+    problemBody.innerHTML     = p.body;
+    problemNote.textContent   = p.note;
+
+    mathInput.value = "";
+    mathFeedback.textContent = "";
+    mathFeedback.className = "feedback";
+
+    renderLetters();
+  }
 
   function parseNum(raw) {
-    const s = String(raw).trim().replace(/,/g, ".");
+    let s = String(raw).trim()
+      .replace(/,/g, ".")
+      .replace(/\u2212/g, "-")
+      .replace(/\u2013/g, "-");
+
     if (!s) return NaN;
+
+    // allow "x = 8" / "f'(2) = 3"
+    if (s.indexOf("=") !== -1) s = s.split("=").pop().trim();
 
     // mixed number: "25 1/2"
     let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
     if (m) return parseFloat(m[1]) + parseFloat(m[2]) / parseFloat(m[3]);
 
-    // plain fraction: "51/2"
+    // fraction: "51/2" or "16/9"
     m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/);
     if (m) return parseFloat(m[1]) / parseFloat(m[2]);
 
-    // plain number (spaces allowed inside)
     const cleaned = s.replace(/\s+/g, "");
     const n = parseFloat(cleaned);
     return isNaN(n) ? NaN : n;
@@ -496,52 +708,94 @@
   $("mathForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const val = parseNum($("mathInput").value);
-    const fb  = $("mathFeedback");
+    const p   = mathDeck[mathIndex];
+    const val = parseNum(mathInput.value);
+    const fb  = mathFeedback;
     const box = document.querySelector("#stageMath .answer");
+    const tol = 1e-6;
 
-    if (isFinite(val) && Math.abs(val - MATH_ANSWER) < 1e-6) {
-      fb.textContent = "CORRECT.";
+    if (isFinite(val) && Math.abs(val - p.answer) <= tol) {
+      const unlocked = letterAssign[mathIndex];
+      collected = collected.concat(unlocked);
+      renderLetters();
+
+      fb.textContent = "CORRECT — letters unlocked: " + unlocked.join(" ");
       fb.className = "feedback ok";
-      setTimeout(function () {
-        show("stageScramble");
-        $("scrambleInput").focus();
-      }, 450);
+
+      mathIndex++;
+
+      if (mathIndex >= mathDeck.length) {
+        setTimeout(function () {
+          scrambleIndex = 0;
+          renderScramble();
+          show("stageScramble");
+          setTimeout(function () { scrambleInput.focus(); }, 200);
+        }, 550);
+      } else {
+        setTimeout(renderMathProblem, 550);
+      }
     } else {
-      fb.textContent = "WRONG. The net did nothing wrong, but you did.";
+      fb.textContent = "WRONG — restarting with different problems.";
       fb.className = "feedback bad";
+
       box.classList.remove("shake");
       void box.offsetWidth;
       box.classList.add("shake");
+
+      setTimeout(resetRun, 500);
     }
   });
 
   /* ============================================================
-     SCRAMBLE GATE
-     Scrambled: STELO HSEIRL  →  "hello sister"
+     SCRAMBLE RENDERING
      ============================================================ */
-  const SCRAMBLE_TARGET = "hellosister";
+  function renderScramble() {
+    const s = SCRAMBLES[scrambleIndex];
 
-  function normalize(str) {
-    return String(str).toLowerCase().replace(/[^a-z]/g, "");
+    scrambleKicker.textContent = "scramble " + (scrambleIndex + 1) + " of " + SCRAMBLES.length;
+    scrambleSub.textContent    = s.hint;
+
+    scrambleChunks.innerHTML = "";
+    s.chunks.forEach(function (ch) {
+      const d = document.createElement("div");
+      d.className = "chunk";
+      d.textContent = ch;
+      scrambleChunks.appendChild(d);
+    });
+
+    scrambleInput.value = "";
+    scrambleFeedback.textContent = "";
+    scrambleFeedback.className = "feedback";
   }
 
   $("scrambleForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const fb  = $("scrambleFeedback");
+    const s   = SCRAMBLES[scrambleIndex];
+    const fb  = scrambleFeedback;
     const box = document.querySelector("#stageScramble .answer");
 
-    if (normalize($("scrambleInput").value) === SCRAMBLE_TARGET) {
-      fb.textContent = "UNLOCKED.";
-      fb.className = "feedback ok";
-      win();
+    if (normalize(scrambleInput.value) === s.answer) {
+      scrambleIndex++;
+
+      if (scrambleIndex >= SCRAMBLES.length) {
+        fb.textContent = "CORRECT. ALL 5 CLEARED.";
+        fb.className = "feedback ok";
+        setTimeout(win, 450);
+      } else {
+        fb.textContent = "CORRECT. NEXT ONE.";
+        fb.className = "feedback ok";
+        setTimeout(renderScramble, 450);
+      }
     } else {
-      fb.textContent = "nope. keep shuffling.";
+      fb.textContent = "WRONG — back to the maths.";
       fb.className = "feedback bad";
+
       box.classList.remove("shake");
       void box.offsetWidth;
       box.classList.add("shake");
+
+      setTimeout(resetRun, 400);
     }
   });
 
@@ -572,9 +826,7 @@
     location.reload();
   });
 
-  /* ============================================================
-     GO
-     ============================================================ */
+  /* GO */
   nextHate();
 })();
 </script>
