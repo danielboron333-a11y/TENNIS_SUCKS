@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TENNIS HATE.EXE</title>
+<meta name="description" content="A website full of tennis hate. One hour of it. Then maths." />
+<title>TENNIS HATE.EXE — tennis is terrible</title>
 <style>
   :root{
     --ball:#d8ff3e;
@@ -101,6 +102,23 @@
   .tiny{
     margin-top:12px; font-size:10px; letter-spacing:.16em;
     color:#4b5060; text-transform:uppercase;
+  }
+
+  /* rotating mini hate line used across every stage */
+  .hate-mini{
+    margin:18px auto 0;
+    max-width:56ch;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#5a6076;
+    min-height:18px;
+    line-height:1.6;
+    transition:opacity .35s;
+  }
+  .hate-mini::before{
+    content:"✕ ";
+    color:var(--hot);
   }
 
   .title{
@@ -231,7 +249,7 @@
     width:max-content; white-space:nowrap;
     line-height:36px; font-size:10px; letter-spacing:.22em;
     color:#4a505f; text-transform:uppercase;
-    animation:scroll 52s linear infinite;
+    animation:scroll 120s linear infinite;
   }
   @keyframes scroll{
     from{transform:translateX(0);}
@@ -265,16 +283,18 @@
       <h1 class="hate" id="hateLine">…</h1>
       <div class="counter">rants served: <span id="served">0</span></div>
       <div class="tiny">do not refresh. refreshing restarts the hour. be brave.</div>
+      <div class="hate-mini" data-mini></div>
     </section>
 
     <!-- STAGE 2: 5 MATH PROBLEMS -->
     <section class="stage" id="stageMath" hidden>
-      <div class="kicker">time's up</div>
+      <div class="kicker">time's up — and tennis still sucks</div>
       <h2 class="title">THE GATE — 5 PROBLEMS</h2>
       <p class="sub">
         Solve <strong>5 complex maths problems in a row</strong>.
         One wrong answer restarts you with <strong>different problems</strong>.
         Each correct answer unlocks a few letters of a secret message.
+        Tennis would have let you down sooner.
       </p>
 
       <div class="problem">
@@ -285,13 +305,15 @@
       </div>
 
       <form class="answer" id="mathForm" autocomplete="off">
-        <input id="mathInput" type="text" inputmode="decimal" placeholder="your answer" />
+        <input id="mathInput" type="text" inputmode="decimal" placeholder="answer it, unlike a tennis return" />
         <button type="submit">SUBMIT</button>
       </form>
       <div class="feedback" id="mathFeedback"></div>
 
-      <div class="letters-label">letters collected</div>
+      <div class="letters-label">letters collected (tennis is still bad)</div>
       <div class="letters" id="lettersBox"></div>
+
+      <div class="hate-mini" data-mini></div>
     </section>
 
     <!-- STAGE 3: 5 SCRAMBLES -->
@@ -303,20 +325,24 @@
       <div class="scramble" id="scrambleChunks"></div>
 
       <form class="answer" id="scrambleForm" autocomplete="off">
-        <input id="scrambleInput" type="text" placeholder="type the unscrambled words" />
+        <input id="scrambleInput" type="text" placeholder="unscramble it (tennis cannot be scrambled)" />
         <button type="submit">UNLOCK</button>
       </form>
       <div class="feedback" id="scrambleFeedback"></div>
+
+      <div class="hate-mini" data-mini></div>
     </section>
 
     <!-- STAGE 4: WIN -->
     <section class="stage" id="stageWin" hidden>
-      <div class="kicker">access granted</div>
+      <div class="kicker">access granted — tennis still lost</div>
       <h2 class="win-title">HELLO SISTER</h2>
       <p class="sub">
         You hated tennis for <span id="elapsed">60:00</span>, solved 5 maths problems,
-        and unscrambled 5 sentences. Absolute legend behavior.
+        and unscrambled 5 sentences. Meanwhile tennis is still out there,
+        taking four hours to decide nothing.
       </p>
+      <div class="hate-mini" data-mini></div>
       <div class="answer" style="margin-top:24px;">
         <button id="againBtn" type="button">DO IT AGAIN</button>
       </div>
@@ -331,7 +357,7 @@
   "use strict";
 
   /* ============================================================
-     THE HATE
+     THE HATE — 70 reasons tennis is a mistake
      ============================================================ */
   const MESSAGES = [
     "Tennis is just ping pong that got a mortgage.",
@@ -377,18 +403,45 @@
     "The grunters. Why. We can see you hitting the ball. We don't need the audio.",
     "The let cord: physics ruining a perfectly good afternoon since 1877.",
     "Five hours. Five sets. One trophy. Zero reasons.",
-    "Tennis is a game of inches, and every inch is somebody's fault."
+    "Tennis is a game of inches, and every inch is somebody's fault.",
+    "A 'friendly match' is a myth invented to make you feel worse.",
+    "The ball is yellow so you can see it. You will still miss it.",
+    "Tennis has no halftime. It has no mercy. It has a snack bar.",
+    "Someone is serving at 4-6, 3-5, love-40 and still calling it 'a good battle'.",
+    "The net cord has ruined more friendships than Monopoly.",
+    "Every tennis crowd has one guy who yells 'COME ON' at nothing.",
+    "Tennis is the only sport where the equipment has a personality and it hates you.",
+    "A tennis academy is just a summer camp with more crying.",
+    "The forehand is a myth. The backhand is a punishment.",
+    "Hawk-Eye exists because humans cannot be trusted to see a ball.",
+    "The best part of tennis is when it's over. The second best part is the rain.",
+    "Tennis shoes: white, squeaky, and somehow always on the wrong surface.",
+    "Clay courts: the only place where sliding is a skill and laundry is a lifestyle.",
+    "A 'let' is the universe saying 'try again, champ'.",
+    "Tennis has tiebreaks because infinity is boring.",
+    "If you say 'it's a mental game', you have never played a mental game.",
+    "A tennis trophy is just a fancy cup for a very specific grudge.",
+    "The serve toss: a tiny moment of hope before the double fault.",
+    "Tennis fans will clap for a 40-shot rally and then leave at 5-5.",
+    "Nobody has ever watched a tennis match and said 'that was efficient'.",
+    "The drop shot is just a lob with trust issues.",
+    "Every tennis player has a 'next year' and it never comes.",
+    "Tennis: where 'advantage' means 'this will take longer'.",
+    "The only thing tennis produces faster than sweat is excuses.",
+    "Set point, match point, life point — none of them matter, you're still here.",
+    "A tennis court has 4 lines and 400 opinions.",
+    "Tennis is the reason 'quiet please' had to become a rule and not a suggestion.",
+    "Nobody has ever explained the scoring out loud without lying.",
+    "A tennis match is a long walk with a stick, interrupted by disappointment."
   ];
 
   const PALETTE = ["#e9ecf3", "#d8ff3e", "#ff2e63", "#6ee7ff", "#ffb347", "#c084fc"];
   const $ = function (id) { return document.getElementById(id); };
 
-  /* Testing: ?minutes=1 or ?seconds=30 */
-  const qs = new URLSearchParams(location.search);
-  let TOTAL_SEC = 3600;
-  if (qs.has("seconds"))      TOTAL_SEC = Math.max(1, parseFloat(qs.get("seconds")));
-  else if (qs.has("minutes")) TOTAL_SEC = Math.max(1, parseFloat(qs.get("minutes")) * 60);
-  TOTAL_SEC = Math.round(TOTAL_SEC);
+  /* ============================================================
+     ALWAYS ONE FULL HOUR — no shortcuts, no mercy
+     ============================================================ */
+  const TOTAL_SEC = 3600;
 
   function show(id) {
     const stages = document.querySelectorAll(".stage");
@@ -439,11 +492,16 @@
   let served  = 0;
   let hateTimer = null;
 
+  function pickMessage(exclude) {
+    let i = Math.floor(Math.random() * MESSAGES.length);
+    if (MESSAGES.length > 1 && i === exclude) i = (i + 1) % MESSAGES.length;
+    return i;
+  }
+
   function nextHate() {
     if (finished) return;
 
-    let i = Math.floor(Math.random() * MESSAGES.length);
-    if (MESSAGES.length > 1 && i === lastIdx) i = (i + 1) % MESSAGES.length;
+    const i = pickMessage(lastIdx);
     lastIdx = i;
 
     hateEl.textContent = MESSAGES[i];
@@ -467,11 +525,29 @@
   }
 
   /* ============================================================
+     HATE EVERYWHERE — rotating mini lines in every stage
+     ============================================================ */
+  const miniEls = document.querySelectorAll("[data-mini]");
+
+  function updateMiniHate() {
+    for (let i = 0; i < miniEls.length; i++) {
+      const idx = pickMessage(-1);
+      miniEls[i].textContent = MESSAGES[idx];
+    }
+  }
+
+  setInterval(updateMiniHate, 2400);
+  updateMiniHate();
+
+  /* ============================================================
      TICKER
      ============================================================ */
   (function buildTicker() {
-    const chunk = MESSAGES.slice(0, 14).join("   ✦   ").toUpperCase() + "   ✦   ";
-    $("tickerTrack").textContent = chunk + chunk;
+    const chunk = MESSAGES.slice(0, 30).join("   ✦   ").toUpperCase() + "   ✦   ";
+    const track = $("tickerTrack");
+    track.textContent = chunk + chunk;
+    // keep a steady crawl no matter how long the string is
+    track.style.animationDuration = (chunk.length / 12) + "s";
   })();
 
   /* ============================================================
@@ -495,67 +571,83 @@
   const MATH_POOL = [
     { id: 1,  tag: "Calculus",       prompt: "Evaluate the definite integral:",
       body: "∫<sub>0</sub><sup>3</sup> (2x<sup>3</sup> − 6x + 4) dx",
-      note: "Give the exact value.", answer: 25.5 },
+      note: "Give the exact value. Tennis has no exact value.",
+      answer: 25.5 },
 
     { id: 2,  tag: "Logarithms",     prompt: "Solve for x:",
       body: "log<sub>2</sub>(x) + log<sub>2</sub>(x − 6) = 4",
-      note: "Give the real solution that satisfies the domain.", answer: 8 },
+      note: "Give the real solution that satisfies the domain.",
+      answer: 8 },
 
     { id: 3,  tag: "Limits",         prompt: "Evaluate the limit:",
       body: "lim<sub>x→0</sub> &nbsp; sin(3x) / (5x)",
-      note: "Give the exact value.", answer: 0.6 },
+      note: "Give the exact value.",
+      answer: 0.6 },
 
     { id: 4,  tag: "Linear Algebra", prompt: "Compute the determinant:",
       body: "det( [ 2 &nbsp; 1 &nbsp; 3 ; 0 &nbsp; 4 &nbsp; −1 ; 5 &nbsp; 2 &nbsp; 1 ] )",
-      note: "Give the exact integer.", answer: -53 },
+      note: "Give the exact integer.",
+      answer: -53 },
 
     { id: 5,  tag: "Infinite Series", prompt: "Evaluate the infinite series:",
       body: "∑<sub>n=0</sub><sup>∞</sup> (n + 1) / 3<sup>n</sup>",
-      note: "Give the exact value.", answer: 2.25 },
+      note: "Give the exact value.",
+      answer: 2.25 },
 
     { id: 6,  tag: "Integration by Parts", prompt: "Evaluate the definite integral:",
       body: "∫<sub>0</sub><sup>1</sup> x e<sup>x</sup> dx",
-      note: "Give the exact value.", answer: 1 },
+      note: "Give the exact value.",
+      answer: 1 },
 
     { id: 7,  tag: "Exponentials",   prompt: "Solve for x:",
       body: "2<sup>x+1</sup> = 8<sup>x−1</sup>",
-      note: "Give the exact value.", answer: 2 },
+      note: "Give the exact value.",
+      answer: 2 },
 
     { id: 8,  tag: "Limits at Infinity", prompt: "Evaluate the limit:",
       body: "lim<sub>x→∞</sub> &nbsp; (3x<sup>2</sup> + 5x) / (2x<sup>2</sup> − 7)",
-      note: "Give the exact value.", answer: 1.5 },
+      note: "Give the exact value.",
+      answer: 1.5 },
 
     { id: 9,  tag: "Linear Algebra", prompt: "Compute the determinant:",
       body: "det( [ 1 &nbsp; 0 &nbsp; 2 ; 0 &nbsp; 3 &nbsp; 0 ; 4 &nbsp; 0 &nbsp; 1 ] )",
-      note: "Give the exact integer.", answer: -21 },
+      note: "Give the exact integer.",
+      answer: -21 },
 
     { id: 10, tag: "Geometric Series", prompt: "Evaluate the infinite series:",
       body: "∑<sub>n=0</sub><sup>∞</sup> (1/2)<sup>n</sup>",
-      note: "Give the exact value.", answer: 2 },
+      note: "Give the exact value.",
+      answer: 2 },
 
     { id: 11, tag: "Calculus",       prompt: "Evaluate the definite integral:",
       body: "∫<sub>0</sub><sup>π</sup> sin(x) dx",
-      note: "Give the exact value.", answer: 2 },
+      note: "Give the exact value.",
+      answer: 2 },
 
     { id: 12, tag: "Derivatives",    prompt: "If f(x) = x<sup>3</sup> − 4x<sup>2</sup> + 7x − 1, find f′(2):",
       body: "f′(2) = ?",
-      note: "Give the exact value.", answer: 3 },
+      note: "Give the exact value.",
+      answer: 3 },
 
     { id: 13, tag: "Limits",         prompt: "Evaluate the limit:",
       body: "lim<sub>x→0</sub> &nbsp; (1 − cos x) / x<sup>2</sup>",
-      note: "Give the exact value.", answer: 0.5 },
+      note: "Give the exact value.",
+      answer: 0.5 },
 
     { id: 14, tag: "Infinite Series", prompt: "Evaluate the infinite series:",
       body: "∑<sub>n=0</sub><sup>∞</sup> (n + 1) / 4<sup>n</sup>",
-      note: "Give the exact value (fraction accepted).", answer: 16 / 9 },
+      note: "Give the exact value (fraction accepted).",
+      answer: 16 / 9 },
 
     { id: 15, tag: "Calculus",       prompt: "Evaluate the definite integral:",
       body: "∫<sub>1</sub><sup>e</sup> (1/x) dx",
-      note: "Give the exact value.", answer: 1 },
+      note: "Give the exact value.",
+      answer: 1 },
 
     { id: 16, tag: "Linear Algebra", prompt: "Compute the determinant:",
       body: "det( [ 3 &nbsp; 1 &nbsp; 0 ; 2 &nbsp; 4 &nbsp; 1 ; 1 &nbsp; 0 &nbsp; 2 ] )",
-      note: "Give the exact integer.", answer: 21 }
+      note: "Give the exact integer.",
+      answer: 21 }
   ];
 
   /* ============================================================
@@ -572,19 +664,18 @@
 
   /* ============================================================
      5 SCRAMBLES — each has exactly ONE valid unscrambling
-     (chunks are shuffled letters of real words, no accidental words)
      ============================================================ */
   const SCRAMBLES = [
     { chunks: ["LEHLO",  "TSIRES"], answer: "hellosister",
-      hint: "The message your collected letters spell." },
+      hint: "The message your collected letters spell. Tennis never gave you anything." },
     { chunks: ["EGAM",   "STE"],    answer: "gameset",
-      hint: "A common tennis score call." },
+      hint: "A common tennis score call. Two words. Still boring." },
     { chunks: ["OUBLED", "TLAUF"],  answer: "doublefault",
-      hint: "A tennis error." },
+      hint: "A tennis error. The most honest thing in the sport." },
     { chunks: ["ENT",    "DROC"],   answer: "netcord",
-      hint: "A lucky bounce off the tape." },
+      hint: "A lucky bounce off the tape. Tennis calls this 'skill'." },
     { chunks: ["EVOL",   "LLA"],    answer: "loveall",
-      hint: "The score at zero–zero." }
+      hint: "The score at zero–zero. Love means nothing, remember." }
   ];
 
   /* ============================================================
@@ -719,7 +810,7 @@
       collected = collected.concat(unlocked);
       renderLetters();
 
-      fb.textContent = "CORRECT — letters unlocked: " + unlocked.join(" ");
+      fb.textContent = "CORRECT — letters unlocked: " + unlocked.join(" ") + ". Tennis still sucks.";
       fb.className = "feedback ok";
 
       mathIndex++;
@@ -735,7 +826,7 @@
         setTimeout(renderMathProblem, 550);
       }
     } else {
-      fb.textContent = "WRONG — restarting with different problems.";
+      fb.textContent = "WRONG — restarting with different problems. Like tennis, you failed to return.";
       fb.className = "feedback bad";
 
       box.classList.remove("shake");
@@ -779,16 +870,16 @@
       scrambleIndex++;
 
       if (scrambleIndex >= SCRAMBLES.length) {
-        fb.textContent = "CORRECT. ALL 5 CLEARED.";
+        fb.textContent = "CORRECT. ALL 5 CLEARED. Tennis would have taken a rain delay.";
         fb.className = "feedback ok";
         setTimeout(win, 450);
       } else {
-        fb.textContent = "CORRECT. NEXT ONE.";
+        fb.textContent = "CORRECT. NEXT ONE. Tennis is still happening somewhere. Sorry.";
         fb.className = "feedback ok";
         setTimeout(renderScramble, 450);
       }
     } else {
-      fb.textContent = "WRONG — back to the maths.";
+      fb.textContent = "WRONG — back to the maths. Tennis would've let you off easier.";
       fb.className = "feedback bad";
 
       box.classList.remove("shake");
